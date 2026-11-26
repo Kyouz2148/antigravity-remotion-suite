@@ -1,0 +1,14 @@
+{
+  "name": "antigravity-remotion-director-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicativo Windows nativo em Rust + Tauri para controlar o Remotion Studio e o servidor MCP",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icons": "node scripts/gen-icons.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0"
+  }
+}

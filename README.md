@@ -31,6 +31,7 @@ Conecte o **Antigravity** ao seu projeto **Remotion Studio** para editar composi
 - **YouTube Pack (`generate_youtube_pack`):** lê `timeline.json` + legendas e cria capítulos (`00:00`), descrição SEO, 5 ideias de títulos, 3 variações de capa e atualiza `ThumbnailLab`.
 - **Indexador & Busca de Vídeos (`index_footage`, `search_footage`, `insert_footage_to_timeline`):** indexa metadados, keyframes e transcrições para buscar trechos por assunto (*"onde eu falei sobre MCP?"*) e jogar direto na timeline.
 - **B-Roll & Cards Automáticos (`suggest_broll_and_cards`):** cruza legendas com termos técnicos/métricas e o índice de vídeos para sugerir ou aplicar cards e B-rolls.
+- **Aplicativo Desktop Windows em Rust (`desktop-app/`):** app nativo leve em **Rust + Tauri v2** (com System Tray, janela dedicada para o Remotion Studio e painéis de Áudio `-14 LUFS`, Busca & Shorts `9:16`, YouTube Pack e Fila de Renders). Baixe o instalador `.exe` / `.msi` ou versão portátil na aba **Releases**.
 - **Infraestrutura Resiliente:** fila de render assíncrona (`start_render`) persistida em `render-jobs.json`, auto-reload via `node --watch` / `pm2` (`ecosystem.config.cjs`) / `systemd` (`remotion-mcp.service`) e `bake_timeline_to_tsx` para edição visual direta nas barras da timeline.
 
 ---

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity Remotion Director</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-dot">▶</div>
+        <div>
+          <h1>Antigravity Remotion Director</h1>
+          <span class="subtitle">Controle nativo Windows · Rust + Tauri v2</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="health-pill" class="pill offline">Desconectado</span>
+        <button id="btn-open-studio" class="btn primary">Abrir Remotion Studio</button>
+        <button id="btn-toggle-settings" class="btn">Conexão</button>
+      </div>
+    </header>
+
+    <section id="settings-drawer" class="drawer hidden">
+      <div class="drawer-grid">
+        <label>
+          <span>URL do MCP Server</span>
+          <input id="input-mcp-url" type="text" placeholder="http://localhost:3333/mcp" />
+        </label>
+        <label>
+          <span>URL do Remotion Studio</span>
+          <input id="input-studio-url" type="text" placeholder="http://localhost:3000" />
+        </label>
+        <label>
+          <span>Token Bearer (opcional)</span>
+          <input id="input-auth-token" type="password" placeholder="MCP_AUTH_TOKEN" />
+        </label>
+      </div>
+      <div class="drawer-footer">
+        <button id="btn-save-settings" class="btn primary">Salvar & Testar Conexão</button>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="timeline">🎬 Timeline & Áudio</button>
+      <button class="tab" data-tab="shorts">📱 Busca & Shorts 9:16</button>
+      <button class="tab" data-tab="youtube">🖼️ YouTube Pack & Capas</button>
+      <button class="tab" data-tab="renders">⚡ Fila de Renders</button>
+    </nav>
+
+    <main class="content">
+      <!-- TAB 1: TIMELINE & AUDIO -->
+      <section id="tab-timeline" class="panel active">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Mídias no Servidor (<code>studio/public</code>)</h2>
+              <button id="btn-refresh-assets" class="btn small">Atualizar</button>
+            </div>
+            <div class="form-row">
+              <select id="select-asset"></select>
+            </div>
+            <div class="actions-grid">
+              <button id="btn-normalize" class="btn">🔊 Normalizar -14 LUFS</button>
+              <button id="btn-trim-silence" class="btn">✂️ Cortar Silêncios + Fade</button>
+              <button id="btn-transcribe" class="btn">💬 Transcrever Whisper</button>
+              <button id="btn-suggest-broll" class="btn">🏷️ Sugerir Cards / B-Roll</button>
+            </div>
+            <div class="form-row inline">
+              <label class="checkbox">
+                <input id="chk-denoise" type="checkbox" /> Redução de ruído (afftdn)
+              </label>
+              <label class="inline-select">
+                Estilo legenda:
+                <select id="select-caption-style">
+                  <option value="minimal-bottom">minimal-bottom</option>
+                  <option value="reels-bold">reels-bold</option>
+                  <option value="pill-box">pill-box</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Resumo da <code>TimelineEditor</code></h2>
+              <button id="btn-refresh-timeline" class="btn small">Ler Timeline</button>
+            </div>
+            <div id="timeline-summary" class="muted-box">
+              Clique em "Ler Timeline" para carregar clipes, textos e legendas.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SEARCH & SHORTS -->
+      <section id="tab-shorts" class="panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>Indexador & Busca Semântica de Vídeos</h2>
+            <button id="btn-index-footage" class="btn primary small">Indexar Pasta de Vídeos</button>
+          </div>
+          <div class="search-bar">
+            <input id="input-search-query" type="text" placeholder='Ex.: "onde eu falei sobre MCP?"' />
+            <button id="btn-search-footage" class="btn primary">Pesquisar</button>
+          </div>
+          <div id="search-results" class="results-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: YOUTUBE PACK -->
+      <section id="tab-youtube" class="panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>YouTube Pack & Variações de Capa (A/B/C)</h2>
+            <button id="btn-gen-yt-pack" class="btn primary small">Gerar YouTube Pack</button>
+          </div>
+          <div class="drawer-grid">
+            <label>
+              <span>Assunto / Tópico principal</span>
+              <input id="input-yt-topic" type="text" placeholder="Ex.: Setup Remotion MCP na Prática" />
+            </label>
+            <label>
+              <span>Nome do Canal (opcional)</span>
+              <input id="input-yt-channel" type="text" placeholder="Ex.: Kyouz" />
+            </label>
+            <label class="checkbox-end">
+              <input id="chk-apply-thumb" type="checkbox" checked /> Atualizar <code>ThumbnailLab</code> + Capa A
+            </label>
+          </div>
+          <div id="yt-pack-output" class="yt-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: RENDER QUEUE -->
+      <section id="tab-renders" class="panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>Novo Render Assíncrono</h2>
+            <button id="btn-refresh-jobs" class="btn small">Atualizar Fila</button>
+          </div>
+          <div class="drawer-grid">
+            <label>
+              <span>Composition ID</span>
+              <input id="input-render-comp" type="text" value="TimelineEditor" />
+            </label>
+            <label>
+              <span>Nome do arquivo</span>
+              <input id="input-render-file" type="text" value="video-final.mp4" />
+            </label>
+            <label class="checkbox-end">
+              <input id="chk-save-drive" type="checkbox" /> Salvar direto no Drive / EXPORT_DIR
+            </label>
+          </div>
+          <div class="drawer-footer">
+            <button id="btn-start-render" class="btn primary">Iniciar Render MP4</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Jobs Recentes (<code>render-jobs.json</code>)</h2>
+          <div id="jobs-list" class="results-list"></div>
+        </div>
+      </section>
+
+      <section class="card log-card">
+        <div class="card-header">
+          <h2>Log de Atividades</h2>
+          <button id="btn-clear-log" class="btn small">Limpar</button>
+        </div>
+        <pre id="activity-log"></pre>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

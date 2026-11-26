@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JS syntax
+        run: |
+          node --check mcp-server/src/timelineSchema.js
+          node --check mcp-server/src/ytPackGenerator.js
+          node --check mcp-server/src/footageIndexer.js
+          node --check mcp-server/src/studioUpgrades.js
+          node --check mcp-server/src/server.js
+          node --check studio-template/scripts/dev.mjs
+      - name: Validate JSON manifests
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            for (const f of [
+              'mcp-server/package.json',
+              'plugin/plugin.json',
+              'plugin/mcp_config.example.json',
+              'studio-template/src/data/timeline.example.json',
+            ]) {
+              JSON.parse(fs.readFileSync(f, 'utf8'));
+              console.log('OK:', f);
+            }
+          "

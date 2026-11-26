@@ -1,0 +1,6 @@
+﻿{
+  "name": "remotion-studio-mcp",
+  "displayName": "Remotion Studio MCP",
+  "version": "3.0.0",
+  "description": "Edita qualquer composição, código React/TSX, legendas Whisper, corte de silêncio, thumbnails, presets e render assíncrono no Remotion Studio via Streamable HTTP MCP."
+}

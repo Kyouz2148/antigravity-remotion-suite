@@ -1,0 +1,13 @@
+node_modules/
+.env
+out/
+exports/
+whisper.cpp/
+*.mp4
+*.mov
+*.mkv
+*.mp3
+*.wav
+*.log
+.DS_Store
+Thumbs.db

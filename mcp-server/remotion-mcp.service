@@ -1,0 +1,15 @@
+﻿[Unit]
+Description=Remotion Studio MCP Server (Streamable HTTP)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/path/to/remotion-suite/mcp-server
+ExecStart=/usr/bin/node --watch src/server.js
+Restart=always
+RestartSec=2
+Environment=PORT=3333
+Environment=HOST=0.0.0.0
+
+[Install]
+WantedBy=multi-user.target
